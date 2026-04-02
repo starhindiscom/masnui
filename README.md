@@ -1,0 +1,1 @@
+Masnui — Arabic mein iska matlab hai "Artificial / Banawati" — bilkul sahi naam ek Agentic AI company ke liye. Agentic AI matlab aisi company jo AI "agents" banaye jo khud kaam kare — apne aap soche, decide kare, aur execute kare. Yeh roadmap ek aam aadmi ki zubaan mein likha gaya hai — koi jargon nahi, seedhi baat.
