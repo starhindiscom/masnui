@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masnui — مصنوعي | Agentic AI for India & Gulf</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #050508;
+  --dark: #0a0a10;
+  --navy: #0d1425;
+  --gold: #c9a84c;
+  --gold2: #f0d080;
+  --gold3: #e8c060;
+  --blue: #1a3a6e;
+  --blue2: #2a5aaa;
+  --cyan: #4ab8d8;
+  --cream: #f5edd8;
+  --muted: #7a7060;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── STAR FIELD BG ─── */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(26,58,110,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  pointer-events:none; z-index:0;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top:0; width:100%; z-index:100;
+  padding: 18px 48px;
+  display: flex; align-items:center; justify-content:space-between;
+  background: rgba(5,5,8,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+.nav-logo {
+  display: flex; align-items:center; gap:14px;
+  text-decoration:none;
+}
+
+.nav-logo-svg {
+  width: 48px; height: 48px;
+}
+
+.nav-brand {
+  display:flex; flex-direction:column; line-height:1;
+}
+
+.nav-arabic {
+  font-family:'Amiri',serif;
+  font-size:1.1rem; color:var(--gold2);
+}
+
+.nav-english {
+  font-family:'Cinzel',serif;
+  font-size:0.75rem; letter-spacing:0.3em;
+  color:var(--gold); text-transform:uppercase;
+}
+
+.nav-links {
+  display:flex; gap:36px; list-style:none;
+}
+
+.nav-links a {
+  color:rgba(245,237,216,0.65);
+  text-decoration:none; font-size:0.85rem;
+  letter-spacing:0.1em; font-weight:500;
+  transition:color 0.2s;
+}
+
+.nav-links a:hover { color:var(--gold2); }
+
+.nav-cta {
+  padding:9px 24px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold3) 100%);
+  color:var(--black) !important;
+  font-weight:600 !important; border-radius:2px;
+  letter-spacing:0.1em !important;
+}
+
+.nav-cta:hover { opacity:0.9; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; z-index:1;
+  padding: 120px 48px 80px;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Rotating orbit bg */
+.orbit-bg {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:700px; height:700px;
+  border:1px solid rgba(201,168,76,0.06);
+  border-radius:50%;
+  animation: orbitSpin 30s linear infinite;
+}
+.orbit-bg::before {
+  content:'';
+  position:absolute; top:-2px; left:50%;
+  width:4px; height:4px; border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold);
+}
+.orbit-bg2 {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:500px; height:500px;
+  border:1px solid rgba(42,90,170,0.1);
+  border-radius:50%;
+  animation: orbitSpin 20s linear infinite reverse;
+}
+
+@keyframes orbitSpin {
+  from { transform:translate(-50%,-50%) rotate(0deg); }
+  to { transform:translate(-50%,-50%) rotate(360deg); }
+}
+
+.hero-content { position:relative; z-index:2; max-width:820px; }
+
+/* LOGO SVG in hero */
+.hero-logo {
+  width:200px; height:200px;
+  margin:0 auto 32px;
+  animation: logoFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 40px rgba(201,168,76,0.3));
+}
+
+@keyframes logoFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-12px); }
+}
+
+.hero-arabic {
+  font-family:'Amiri',serif;
+  font-size:clamp(2.5rem,6vw,4rem);
+  color:var(--gold2);
+  display:block; margin-bottom:6px;
+  animation: fadeUp 0.8s ease both 0.2s;
+}
+
+.hero-english {
+  font-family:'Cinzel',serif;
+  font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:900;
+  color:white;
+  letter-spacing:0.15em;
+  display:block;
+  animation: fadeUp 0.8s ease both 0.35s;
+}
+
+.hero-divider {
+  width:80px; height:2px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin:24px auto;
+  animation: fadeUp 0.8s ease both 0.5s;
+}
+
+.hero-tagline {
+  font-size:clamp(1rem,2vw,1.2rem);
+  color:rgba(245,237,216,0.7);
+  line-height:1.8;
+  max-width:600px; margin:0 auto;
+  font-weight:300;
+  animation: fadeUp 0.8s ease both 0.65s;
+}
+
+.hero-tagline strong { color:var(--gold2); font-weight:600; }
+
+.hero-btns {
+  display:flex; gap:16px; justify-content:center;
+  margin-top:40px; flex-wrap:wrap;
+  animation: fadeUp 0.8s ease both 0.8s;
+}
+
+.btn-primary {
+  padding:14px 36px;
+  background:linear-gradient(135deg, var(--gold) 0%, var(--gold3) 100%);
+  color:var(--black); font-weight:700;
+  font-size:0.88rem; letter-spacing:0.15em; text-transform:uppercase;
+  border:none; border-radius:2px; cursor:pointer;
+  text-decoration:none;
+  transition:transform 0.2s, box-shadow 0.2s;
+  box-shadow:0 4px 24px rgba(201,168,76,0.3);
+}
+.btn-primary:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(201,168,76,0.4);
+}
+
+.btn-secondary {
+  padding:14px 36px;
+  background:transparent;
+  color:var(--gold); font-weight:600;
+  font-size:0.88rem; letter-spacing:0.15em; text-transform:uppercase;
+  border:1px solid rgba(201,168,76,0.4); border-radius:2px;
+  cursor:pointer; text-decoration:none;
+  transition:all 0.2s;
+}
+.btn-secondary:hover {
+  background:rgba(201,168,76,0.08);
+  border-color:var(--gold);
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ─── SECTION COMMON ─── */
+section {
+  position:relative; z-index:1;
+  padding:100px 48px;
+}
+
+.section-label {
+  font-family:'Cinzel',serif;
+  font-size:0.7rem; letter-spacing:0.4em;
+  color:var(--gold); text-transform:uppercase;
+  margin-bottom:14px; display:block;
+}
+
+.section-title {
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:700; color:white;
+  line-height:1.2;
+}
+
+.section-title span { color:var(--gold2); }
+
+.section-sub {
+  margin-top:16px;
+  font-size:1rem; color:rgba(245,237,216,0.6);
+  font-weight:300; line-height:1.8;
+  max-width:600px;
+}
+
+.section-divider {
+  width:60px; height:2px;
+  background:var(--gold);
+  margin:20px 0 48px;
+}
+
+/* ─── STATS STRIP ─── */
+.stats-strip {
+  background:var(--navy);
+  border-top:1px solid rgba(201,168,76,0.15);
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  padding:48px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2px;
+  background: linear-gradient(180deg, rgba(13,20,37,0.8) 0%, rgba(5,5,8,0.9) 100%);
+}
+
+.stat-item {
+  padding:32px 24px; text-align:center;
+  border-right:1px solid rgba(201,168,76,0.1);
+  position:relative;
+}
+.stat-item:last-child { border-right:none; }
+
+.stat-num {
+  font-family:'Cinzel',serif;
+  font-size:2.8rem; font-weight:900;
+  color:var(--gold2);
+  display:block; line-height:1;
+}
+
+.stat-label {
+  font-size:0.75rem; letter-spacing:0.2em;
+  color:var(--muted); text-transform:uppercase;
+  margin-top:10px; display:block;
+}
+
+/* ─── SERVICES ─── */
+.services { background:var(--dark); }
+
+.services-inner { max-width:1100px; margin:0 auto; }
+
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  background:rgba(201,168,76,0.08);
+  border:1px solid rgba(201,168,76,0.1);
+}
+
+.service-card {
+  background:var(--dark);
+  padding:40px 32px;
+  position:relative; overflow:hidden;
+  transition:background 0.3s;
+  cursor:default;
+}
+
+.service-card::before {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0;
+  height:2px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+
+.service-card:hover { background:rgba(201,168,76,0.04); }
+.service-card:hover::before { opacity:1; }
+
+.service-icon {
+  width:56px; height:56px; margin-bottom:24px;
+}
+
+.service-title {
+  font-family:'Cinzel',serif;
+  font-size:1rem; font-weight:600;
+  color:white; margin-bottom:12px;
+  letter-spacing:0.05em;
+}
+
+.service-desc {
+  font-size:0.88rem; color:rgba(245,237,216,0.55);
+  line-height:1.8; font-weight:300;
+}
+
+.service-tag {
+  display:inline-block; margin-top:20px;
+  padding:4px 12px; border:1px solid rgba(201,168,76,0.25);
+  font-size:0.65rem; letter-spacing:0.2em;
+  color:var(--gold); text-transform:uppercase;
+}
+
+/* ─── WHY US ─── */
+.whyus { max-width:1100px; margin:0 auto; }
+
+.whyus-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px; align-items:center;
+  margin-top:48px;
+}
+
+.whyus-visual {
+  position:relative; display:flex;
+  justify-content:center; align-items:center;
+}
+
+.globe-svg {
+  width:320px; height:320px;
+  filter: drop-shadow(0 0 60px rgba(42,90,170,0.4));
+  animation: globePulse 3s ease-in-out infinite;
+}
+
+@keyframes globePulse {
+  0%,100% { filter:drop-shadow(0 0 40px rgba(42,90,170,0.3)); }
+  50% { filter:drop-shadow(0 0 80px rgba(201,168,76,0.3)); }
+}
+
+.whyus-points { display:flex; flex-direction:column; gap:24px; }
+
+.why-point {
+  display:flex; gap:20px; align-items:flex-start;
+  padding:20px 24px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  transition:border-color 0.3s;
+}
+.why-point:hover { border-color:rgba(201,168,76,0.25); }
+
+.why-num {
+  font-family:'Cinzel',serif;
+  font-size:1.5rem; font-weight:900;
+  color:rgba(201,168,76,0.2);
+  min-width:40px; line-height:1;
+}
+
+.why-content h4 {
+  font-size:0.9rem; font-weight:600;
+  color:var(--gold2); margin-bottom:6px;
+  letter-spacing:0.05em;
+}
+
+.why-content p {
+  font-size:0.83rem; color:rgba(245,237,216,0.55);
+  line-height:1.7; font-weight:300;
+}
+
+/* ─── MARKETS ─── */
+.markets {
+  background:var(--navy);
+  border-top:1px solid rgba(201,168,76,0.1);
+}
+
+.markets-inner { max-width:1100px; margin:0 auto; }
+
+.markets-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px; margin-top:48px;
+}
+
+.market-card {
+  padding:40px; position:relative; overflow:hidden;
+  border:1px solid rgba(201,168,76,0.12);
+  background:rgba(5,5,8,0.6);
+  transition:transform 0.3s, border-color 0.3s;
+}
+.market-card:hover {
+  transform:translateY(-4px);
+  border-color:rgba(201,168,76,0.35);
+}
+
+.market-flag {
+  font-size:2.5rem; margin-bottom:16px; display:block;
+}
+
+.market-name {
+  font-family:'Cinzel',serif;
+  font-size:1.4rem; font-weight:700;
+  color:white; margin-bottom:8px;
+}
+
+.market-sub {
+  font-size:0.75rem; letter-spacing:0.2em;
+  color:var(--gold); text-transform:uppercase;
+  margin-bottom:20px; display:block;
+}
+
+.market-desc {
+  font-size:0.88rem; color:rgba(245,237,216,0.55);
+  line-height:1.8; font-weight:300;
+}
+
+.market-highlights {
+  margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;
+}
+
+.mh-tag {
+  padding:4px 12px; border:1px solid rgba(74,184,216,0.25);
+  font-size:0.68rem; letter-spacing:0.15em;
+  color:var(--cyan); text-transform:uppercase;
+}
+
+/* ─── CONTACT ─── */
+.contact { max-width:700px; margin:0 auto; text-align:center; }
+
+.contact-box {
+  margin-top:48px;
+  padding:56px 48px;
+  border:1px solid rgba(201,168,76,0.2);
+  background:rgba(201,168,76,0.03);
+  position:relative;
+}
+
+.contact-box::before,
+.contact-box::after {
+  content:'';
+  position:absolute;
+  width:20px; height:20px;
+  border-color:var(--gold);
+  border-style:solid;
+}
+.contact-box::before { top:-1px; left:-1px; border-width:2px 0 0 2px; }
+.contact-box::after { bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
+
+.contact-arabic {
+  font-family:'Amiri',serif;
+  font-size:1.8rem; color:var(--gold);
+  display:block; margin-bottom:24px;
+}
+
+.contact-form { display:flex; flex-direction:column; gap:16px; margin-top:32px; }
+
+.cf-input {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,168,76,0.15);
+  padding:14px 20px; color:var(--cream);
+  font-family:'Outfit',sans-serif;
+  font-size:0.9rem; border-radius:2px;
+  transition:border-color 0.2s;
+  outline:none;
+}
+.cf-input:focus { border-color:var(--gold); }
+.cf-input::placeholder { color:var(--muted); }
+
+.cf-textarea { height:120px; resize:vertical; }
+
+.cf-submit {
+  padding:16px;
+  background:linear-gradient(135deg, var(--gold) 0%, var(--gold3) 100%);
+  color:var(--black); font-weight:700; font-size:0.88rem;
+  letter-spacing:0.2em; text-transform:uppercase;
+  border:none; border-radius:2px; cursor:pointer;
+  transition:opacity 0.2s, transform 0.2s;
+  font-family:'Cinzel',serif;
+}
+.cf-submit:hover { opacity:0.9; transform:translateY(-2px); }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top:1px solid rgba(201,168,76,0.12);
+  padding:48px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:relative; z-index:1;
+}
+
+.footer-brand {
+  display:flex; flex-direction:column; gap:4px;
+}
+
+.footer-arabic {
+  font-family:'Amiri',serif;
+  font-size:1.5rem; color:var(--gold2);
+}
+
+.footer-english {
+  font-family:'Cinzel',serif;
+  font-size:0.7rem; letter-spacing:0.35em;
+  color:var(--muted); text-transform:uppercase;
+}
+
+.footer-links {
+  display:flex; gap:32px; list-style:none;
+}
+
+.footer-links a {
+  color:var(--muted); text-decoration:none;
+  font-size:0.82rem; transition:color 0.2s;
+}
+.footer-links a:hover { color:var(--gold2); }
+
+.footer-copy {
+  font-size:0.72rem; color:var(--muted);
+  letter-spacing:0.1em;
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity:0; transform:translateY(30px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity:1; transform:translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  nav { padding:16px 20px; }
+  .nav-links { display:none; }
+  section { padding:72px 24px; }
+  .stats-strip { grid-template-columns:repeat(2,1fr); padding:24px; }
+  .services-grid { grid-template-columns:1fr; }
+  .whyus-grid { grid-template-columns:1fr; }
+  .whyus-visual { display:none; }
+  .markets-grid { grid-template-columns:1fr; }
+  footer { flex-direction:column; gap:24px; text-align:center; padding:32px 24px; }
+  .footer-links { flex-wrap:wrap; justify-content:center; }
+  .hero { padding:100px 24px 60px; }
+  .contact-box { padding:36px 24px; }
+}
+
+/* ─── PROGRESS BAR ─── */
+#progress {
+  position:fixed; top:0; left:0; height:2px;
+  background:linear-gradient(90deg, var(--gold), var(--cyan));
+  z-index:999; width:0%; transition:width 0.1s;
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <!-- SVG Logo inline -->
+    <svg class="nav-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Globe base -->
+      <circle cx="50" cy="50" r="36" fill="url(#globeGrad)" stroke="url(#goldRing)" stroke-width="1.5"/>
+      <!-- Orbit ring -->
+      <ellipse cx="50" cy="50" rx="44" ry="14" stroke="url(#goldRing2)" stroke-width="2" fill="none" transform="rotate(-15 50 50)"/>
+      <!-- Brain left half -->
+      <path d="M50 20 C38 20 28 30 28 44 C28 56 36 64 46 66 L50 66 L50 20Z" fill="url(#brainGrad)" opacity="0.9"/>
+      <!-- Circuit lines on brain -->
+      <g stroke="#c9a84c" stroke-width="1" opacity="0.8">
+        <line x1="35" y1="35" x2="42" y2="35"/>
+        <circle cx="43" cy="35" r="1.5" fill="#c9a84c"/>
+        <line x1="33" y1="42" x2="40" y2="42"/>
+        <circle cx="41" cy="42" r="1.5" fill="#c9a84c"/>
+        <line x1="35" y1="49" x2="43" y2="49"/>
+        <circle cx="44" cy="49" r="1.5" fill="#c9a84c"/>
+        <line x1="38" y1="56" x2="45" y2="56"/>
+        <circle cx="46" cy="56" r="1.5" fill="#c9a84c"/>
+        <!-- Vertical stem -->
+        <line x1="50" y1="22" x2="50" y2="66"/>
+      </g>
+      <!-- Globe grid lines -->
+      <g stroke="rgba(201,168,76,0.2)" stroke-width="0.5" fill="none">
+        <ellipse cx="50" cy="50" rx="18" ry="36"/>
+        <line x1="14" y1="50" x2="86" y2="50"/>
+        <line x1="14" y1="40" x2="86" y2="40"/>
+        <line x1="14" y1="60" x2="86" y2="60"/>
+      </g>
+      <defs>
+        <linearGradient id="globeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1a3a6e"/>
+          <stop offset="100%" stop-color="#0d1a3a"/>
+        </linearGradient>
+        <linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#c9a84c"/>
+          <stop offset="100%" stop-color="#f0d080"/>
+        </linearGradient>
+        <linearGradient id="goldRing2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="transparent"/>
+          <stop offset="50%" stop-color="#c9a84c"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </linearGradient>
+        <linearGradient id="brainGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4ab8d8"/>
+          <stop offset="100%" stop-color="#1a5080"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="nav-brand">
+      <span class="nav-arabic">مصنوعي</span>
+      <span class="nav-english">MASNUI</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#markets">Markets</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="orbit-bg"></div>
+  <div class="orbit-bg2"></div>
+  <div class="hero-content">
+    <!-- Hero Logo SVG -->
+    <svg class="hero-logo" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer ring -->
+      <circle cx="100" cy="100" r="88" stroke="url(#heroRing)" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+      <!-- Globe -->
+      <circle cx="100" cy="100" r="66" fill="url(#heroGlobe)"/>
+      <!-- Orbit band -->
+      <ellipse cx="100" cy="100" rx="80" ry="24" stroke="url(#heroOrbit)" stroke-width="3" fill="none" transform="rotate(-20 100 100)"/>
+      <!-- Globe continents hint -->
+      <g opacity="0.35" fill="#c9a84c">
+        <ellipse cx="120" cy="90" rx="16" ry="22"/>
+        <ellipse cx="108" cy="112" rx="8" ry="10"/>
+      </g>
+      <!-- Globe lines -->
+      <g stroke="rgba(201,168,76,0.15)" stroke-width="0.8" fill="none">
+        <line x1="34" y1="100" x2="166" y2="100"/>
+        <line x1="34" y1="82" x2="166" y2="82"/>
+        <line x1="34" y1="118" x2="166" y2="118"/>
+        <ellipse cx="100" cy="100" rx="28" ry="66"/>
+        <ellipse cx="100" cy="100" rx="55" ry="66"/>
+      </g>
+      <!-- Brain left half overlay -->
+      <path d="M100 38 C80 38 60 55 60 80 C60 102 72 118 88 122 L100 124 L100 38Z" fill="url(#heroBrain)" opacity="0.92"/>
+      <!-- Circuit nodes -->
+      <g stroke="#e8c060" stroke-width="1.5" opacity="0.9">
+        <line x1="68" y1="62" x2="84" y2="62"/>
+        <circle cx="85" cy="62" r="3" fill="#e8c060"/>
+        <line x1="64" y1="74" x2="80" y2="74"/>
+        <circle cx="81" cy="74" r="3" fill="#e8c060"/>
+        <line x1="66" y1="86" x2="84" y2="86"/>
+        <circle cx="85" cy="86" r="3" fill="#e8c060"/>
+        <line x1="68" y1="98" x2="85" y2="98"/>
+        <circle cx="86" cy="98" r="3" fill="#e8c060"/>
+        <line x1="70" y1="110" x2="86" y2="110"/>
+        <circle cx="87" cy="110" r="3" fill="#e8c060"/>
+        <!-- Vertical divider -->
+        <line x1="100" y1="38" x2="100" y2="124" stroke-width="2"/>
+      </g>
+      <!-- Center star -->
+      <g transform="translate(100,130)">
+        <polygon points="0,-7 2,-2 7,-2 3,2 5,7 0,4 -5,7 -3,2 -7,-2 -2,-2" fill="#c9a84c"/>
+      </g>
+      <defs>
+        <radialGradient id="heroGlobe" cx="40%" cy="35%">
+          <stop offset="0%" stop-color="#2a5aaa"/>
+          <stop offset="60%" stop-color="#1a3a6e"/>
+          <stop offset="100%" stop-color="#0d1a3a"/>
+        </radialGradient>
+        <linearGradient id="heroRing" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#c9a84c" stop-opacity="0.3"/>
+          <stop offset="50%" stop-color="#c9a84c" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#c9a84c" stop-opacity="0.3"/>
+        </linearGradient>
+        <linearGradient id="heroOrbit" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="transparent"/>
+          <stop offset="30%" stop-color="#c9a84c"/>
+          <stop offset="70%" stop-color="#2a5aaa"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </linearGradient>
+        <linearGradient id="heroBrain" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4ab8d8"/>
+          <stop offset="100%" stop-color="#1a6090"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <span class="hero-arabic">مصنوعي</span>
+    <span class="hero-english">MASNUI</span>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">
+      <strong>Agentic AI Solutions</strong> for India & Gulf —<br>
+      AI jo khud kaam kare, aap sirf grow karo
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Start the Conversation</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS ─── -->
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <span class="stat-num">2</span>
+    <span class="stat-label">Markets — India & Gulf</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-num">6+</span>
+    <span class="stat-label">AI Solutions</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Scale Potential</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-num">24/7</span>
+    <span class="stat-label">Agents Work Non-Stop</span>
+  </div>
+</div>
+
+<!-- ─── SERVICES ─── -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="reveal">
+      <span class="section-label">What We Build</span>
+      <h2 class="section-title">Agentic AI <span>Solutions</span></h2>
+      <div class="section-divider"></div>
+      <p class="section-sub">Har service ek AI agent hai jo aapke liye non-stop kaam karta hai — bina thake, bina galti.</p>
+    </div>
+    <div class="services-grid" style="margin-top:48px">
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 56 56" fill="none">
+          <rect width="56" height="56" rx="4" fill="rgba(74,184,216,0.08)"/>
+          <circle cx="28" cy="28" r="14" stroke="#4ab8d8" stroke-width="1.5" fill="none"/>
+          <circle cx="28" cy="28" r="6" fill="rgba(74,184,216,0.3)" stroke="#4ab8d8"/>
+          <line x1="28" y1="10" x2="28" y2="18" stroke="#c9a84c" stroke-width="2"/>
+          <line x1="28" y1="38" x2="28" y2="46" stroke="#c9a84c" stroke-width="2"/>
+          <line x1="10" y1="28" x2="18" y2="28" stroke="#c9a84c" stroke-width="2"/>
+          <line x1="38" y1="28" x2="46" y2="28" stroke="#c9a84c" stroke-width="2"/>
+        </svg>
+        <div class="service-title">Agentic AI Automation</div>
+        <p class="service-desc">AI agents jo aapke business ke repetitive kaam khud handle karein — data entry, scheduling, follow-ups, reports. Aap focus karo growth pe.</p>
+        <span class="service-tag">Core Service</span>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 56 56" fill="none">
+          <rect width="56" height="56" rx="4" fill="rgba(201,168,76,0.08)"/>
+          <path d="M14 36 L20 26 L28 32 L36 20 L42 28" stroke="#c9a84c" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="20" cy="26" r="3" fill="#c9a84c"/>
+          <circle cx="28" cy="32" r="3" fill="#c9a84c"/>
+          <circle cx="36" cy="20" r="3" fill="#c9a84c"/>
+        </svg>
+        <div class="service-title">Predictive Analytics</div>
+        <p class="service-desc">Apne data ko AI se analyze karwa ke future decisions lo. Sales forecast, customer behavior, market trends — sab pehle se pata chalega.</p>
+        <span class="service-tag">Data Intelligence</span>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 56 56" fill="none">
+          <rect width="56" height="56" rx="4" fill="rgba(42,90,170,0.1)"/>
+          <rect x="14" y="18" width="28" height="22" rx="3" stroke="#2a5aaa" stroke-width="1.5" fill="none"/>
+          <path d="M20 30 L24 26 L28 30 L32 24" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <circle cx="42" cy="14" r="6" fill="rgba(74,184,216,0.2)" stroke="#4ab8d8"/>
+          <text x="39" y="17" fill="#4ab8d8" font-size="7" font-weight="bold">AI</text>
+        </svg>
+        <div class="service-title">Smart Chatbot & NLP</div>
+        <p class="service-desc">WhatsApp, website, ya app — har jagah ek AI agent jo customers se baat kare, sawaal jawaab kare, aur deals close karne mein madad kare.</p>
+        <span class="service-tag">Customer AI</span>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 56 56" fill="none">
+          <rect width="56" height="56" rx="4" fill="rgba(201,168,76,0.06)"/>
+          <circle cx="28" cy="28" r="16" stroke="rgba(201,168,76,0.3)" stroke-width="1" fill="none"/>
+          <path d="M18 28 C22 20 34 20 38 28 C34 36 22 36 18 28Z" fill="rgba(74,184,216,0.15)" stroke="#4ab8d8" stroke-width="1.2"/>
+          <circle cx="28" cy="28" r="4" fill="#c9a84c"/>
+        </svg>
+        <div class="service-title">Computer Vision</div>
+        <p class="service-desc">Camera footage ko AI se analyze karwao. Security, quality control, smart city monitoring — aankhon ki jagah AI kaam karta hai.</p>
+        <span class="service-tag">Visual AI</span>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 56 56" fill="none">
+          <rect width="56" height="56" rx="4" fill="rgba(74,184,216,0.06)"/>
+          <rect x="12" y="22" width="12" height="16" rx="2" fill="rgba(42,90,170,0.4)" stroke="#2a5aaa"/>
+          <rect x="28" y="16" width="12" height="22" rx="2" fill="rgba(201,168,76,0.2)" stroke="#c9a84c"/>
+          <rect x="20" y="26" width="16" height="2" fill="#4ab8d8"/>
+          <line x1="18" y1="42" x2="38" y2="42" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+        </svg>
+        <div class="service-title">ML Consulting</div>
+        <p class="service-desc">Aapki company ke liye custom Machine Learning strategy banate hain. Kaha AI lagana chahiye, kaise lagana chahiye — seedhi salah.</p>
+        <span class="service-tag">Strategy</span>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 56 56" fill="none">
+          <rect width="56" height="56" rx="4" fill="rgba(201,168,76,0.06)"/>
+          <circle cx="28" cy="24" r="8" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+          <path d="M20 38 C20 32 36 32 36 38" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+          <circle cx="42" cy="20" r="5" stroke="#4ab8d8" stroke-width="1.2" fill="rgba(74,184,216,0.1)"/>
+          <line x1="39" y1="20" x2="45" y2="20" stroke="#4ab8d8"/>
+          <line x1="42" y1="17" x2="42" y2="23" stroke="#4ab8d8"/>
+        </svg>
+        <div class="service-title">In-House LLM</div>
+        <p class="service-desc">Apne company data pe trained private AI model. Confidential data cloud pe nahi jaata — aapke server pe, aapke control mein.</p>
+        <span class="service-tag">Enterprise</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY US ─── -->
+<section id="about">
+  <div class="whyus">
+    <div class="reveal">
+      <span class="section-label">Why Masnui</span>
+      <h2 class="section-title">Kyun <span>Hum?</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="whyus-grid">
+      <div class="whyus-visual">
+        <svg class="globe-svg" viewBox="0 0 300 300" fill="none">
+          <!-- Animated globe -->
+          <circle cx="150" cy="150" r="120" fill="url(#whyGlobe)" opacity="0.9"/>
+          <!-- Rings -->
+          <ellipse cx="150" cy="150" rx="145" ry="42" stroke="url(#whyRing)" stroke-width="2.5" fill="none" transform="rotate(-25 150 150)"/>
+          <ellipse cx="150" cy="150" rx="130" ry="32" stroke="rgba(74,184,216,0.2)" stroke-width="1" fill="none" transform="rotate(15 150 150)"/>
+          <!-- Grid -->
+          <g stroke="rgba(201,168,76,0.12)" stroke-width="0.8" fill="none">
+            <line x1="30" y1="150" x2="270" y2="150"/>
+            <line x1="30" y1="120" x2="270" y2="120"/>
+            <line x1="30" y1="180" x2="270" y2="180"/>
+            <ellipse cx="150" cy="150" rx="50" ry="120"/>
+            <ellipse cx="150" cy="150" rx="100" ry="120"/>
+          </g>
+          <!-- India highlight -->
+          <ellipse cx="185" cy="160" rx="22" ry="28" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+          <!-- UAE highlight -->
+          <ellipse cx="175" cy="140" rx="10" ry="8" fill="rgba(74,184,216,0.3)" stroke="rgba(74,184,216,0.6)" stroke-width="1"/>
+          <!-- Dots -->
+          <circle cx="185" cy="165" r="4" fill="#c9a84c">
+            <animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="175" cy="140" r="4" fill="#4ab8d8">
+            <animate attributeName="r" values="3;6;3" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1;0.4;1" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+          <defs>
+            <radialGradient id="whyGlobe" cx="40%" cy="35%">
+              <stop offset="0%" stop-color="#2a5aaa"/>
+              <stop offset="100%" stop-color="#0d1425"/>
+            </radialGradient>
+            <linearGradient id="whyRing" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="transparent"/>
+              <stop offset="40%" stop-color="#c9a84c"/>
+              <stop offset="70%" stop-color="#f0d080"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="whyus-points">
+        <div class="why-point reveal">
+          <div class="why-num">01</div>
+          <div class="why-content">
+            <h4>India + Gulf — Dono Mein Roots</h4>
+            <p>Hyderabad mein ground presence, Gulf mein active network. Dono markets ke culture, language, aur business style ka pura andaaza.</p>
+          </div>
+        </div>
+        <div class="why-point reveal">
+          <div class="why-num">02</div>
+          <div class="why-content">
+            <h4>Arabic / Urdu Fluency</h4>
+            <p>Gulf mein deals language se nahi, trust se hoti hain. Humari Arabic aur Urdu fluency woh trust pehle hi baar mein banati hai.</p>
+          </div>
+        </div>
+        <div class="why-point reveal">
+          <div class="why-num">03</div>
+          <div class="why-content">
+            <h4>Proven Technology Partners</h4>
+            <p>World-class AI technology backed by global partners — delivered locally with full support, training, aur maintenance.</p>
+          </div>
+        </div>
+        <div class="why-point reveal">
+          <div class="why-num">04</div>
+          <div class="why-content">
+            <h4>Ethical & Responsible AI</h4>
+            <p>Transparent, fair, aur secure AI systems jo aapki values ke saath align karte hain. Technology aur trust — dono saath.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARKETS ─── -->
+<section class="markets" id="markets">
+  <div class="markets-inner">
+    <div class="reveal">
+      <span class="section-label">Our Markets</span>
+      <h2 class="section-title">India & <span>Gulf</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="markets-grid">
+      <div class="market-card reveal">
+        <span class="market-flag">🇮🇳</span>
+        <div class="market-name">India</div>
+        <span class="market-sub">South Asia Operations</span>
+        <p class="market-desc">Hyderabad mein base ke saath poore South India mein AI solutions deploy karte hain. Manufacturing, pharma, real estate, IT — har sector mein AI integration ka kaam karte hain.</p>
+        <div class="market-highlights">
+          <span class="mh-tag">Hyderabad HQ</span>
+          <span class="mh-tag">Enterprise</span>
+          <span class="mh-tag">SME Focus</span>
+          <span class="mh-tag">Govt Sector</span>
+        </div>
+      </div>
+      <div class="market-card reveal">
+        <span class="market-flag">🇦🇪</span>
+        <div class="market-name">Gulf</div>
+        <span class="market-sub">UAE · Saudi · Qatar</span>
+        <p class="market-desc">Vision 2030 ke under Gulf mein AI investment record levels pe hai. Smart City, infrastructure, aur enterprise automation mein Masnui woh bridge hai jo technology ko local business tak pahunchata hai.</p>
+        <div class="market-highlights">
+          <span class="mh-tag">Dubai Active</span>
+          <span class="mh-tag">Smart City</span>
+          <span class="mh-tag">Vision 2030</span>
+          <span class="mh-tag">Arabic Support</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact">
+    <div class="reveal">
+      <span class="section-label">Get in Touch</span>
+      <h2 class="section-title">Baat <span>Shuru Karein</span></h2>
+      <div class="section-divider" style="margin:20px auto 0"></div>
+    </div>
+    <div class="contact-box reveal">
+      <span class="contact-arabic">تواصل معنا</span>
+      <p style="font-size:0.9rem;color:rgba(245,237,216,0.55);line-height:1.8">
+        Apne project ka idea share karo — hum aapko bataayenge ki AI aapke liye kya aur kaise kar sakta hai.
+      </p>
+      <div class="contact-form">
+        <input class="cf-input" type="text" placeholder="Aapka Naam / Your Name"/>
+        <input class="cf-input" type="email" placeholder="Email Address"/>
+        <input class="cf-input" type="text" placeholder="Company / Business"/>
+        <textarea class="cf-input cf-textarea" placeholder="Aapka project ya sawal likhein..."></textarea>
+        <button class="cf-submit">Send Message — بھیجیں</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-brand">
+    <span class="footer-arabic">مصنوعي</span>
+    <span class="footer-english">MASNUI · masnui.in</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#markets">Markets</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">
+    © 2025 Masnui · India & Gulf AI
+  </div>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const p = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+</script>
+
+</body>
+</html>
